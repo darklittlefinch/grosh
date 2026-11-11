@@ -36,6 +36,8 @@ Dependency and project plugin versions are defined in [gradle/libs.versions.toml
 
 Wrap app content in `GroshTheme`. It follows the system light/dark setting by default; pass `darkTheme = false` or `darkTheme = true` to select a theme explicitly. Dynamic wallpaper colors are disabled so the app uses its defined palette.
 
+`Theme.kt` stays in `ui.theme`. Palette definitions live in `ui.theme.colors`, fonts and text styles in `ui.theme.typography`, corner shapes in `ui.theme.shapes`, and shared dimensions in `ui.theme.dimensions`. Color and typography extensions live together in `ui.theme.extensions`.
+
 `LightColors.kt` and `DarkColors.kt` define the palettes. `GroshColors` provides named roles through `GroshTheme.colors`, including `screenBackground`, `cardBackground`, `listItemBackground`, `primaryText`, `secondaryText`, `accent`, `income`, and `expense`.
 
 ```kotlin
@@ -55,6 +57,12 @@ Text(
 Material 3 components receive a `ColorScheme` derived from the same palette. Theme selection is handled once in `GroshTheme`; components read colors without checking the active theme. Category colors are available through `GroshTheme.colors.categories`, for example `categories.blue.chartSegment`, `categories.blue.iconBackground`, and `categories.blue.icon`. The twelve chromatic colors are available for custom categories; `gray` is reserved for "Other", and `remainingChartSegment` colors the aggregated "Remaining" chart segment.
 
 Typography uses bundled Manrope Medium (500), SemiBold (600), and Bold (700) fonts and works offline. Use `MaterialTheme.typography` for the approved text roles. Amount styles (`displaySmall`, `headlineLarge`, `headlineSmall`, and the `rowAmount` extension) enable tabular digits with `tnum`. `rowAmount` uses 16/24 sp and Bold; ordinary `bodyLarge` text uses Medium. Styles at 24 sp and above use -1% letter spacing. Additional Material roles reuse the approved scale. The font license is bundled in [manrope_license.txt](app/src/main/res/raw/manrope_license.txt).
+
+`GroshShapes` defines the shared corner scale: 4, 8, 12, 16, 20, and 28 dp, plus a fully rounded shape. `GroshTheme` supplies the five base roles through `MaterialTheme.shapes`. Use `GroshShapes.largeIncreased` for 20 dp corners and `GroshShapes.full` for pills and circles; these roles are not exposed by the stable Material shape scale. Standard Material checkboxes retain their built-in 2 dp corners.
+
+`GroshDimensions` provides shared touch target, control height, icon, padding, spacing, and border sizes. `controlMinHeight` is the 56 dp baseline for primary buttons and outlined text fields; `minimumTouchTargetSize` is 48 dp. Use minimum height constraints so controls can grow with larger fonts. Individual components define their own additional dimensions as they are implemented.
+
+Reusable components belong in `ui.compose`, grouped by purpose when their source files are added. Their public composable functions use the `Component` suffix and accept `modifier: Modifier = Modifier`. Pass values, selection, enabled/error states, text, and callbacks from the caller. Components may own local focus, gesture, and animation state, while screen ViewModels own business rules and operation results. Reuse `GroshTheme.colors`, `MaterialTheme.typography`, and the shared shapes and dimensions instead of defining another palette or typography scale.
 
 Debug-only examples live in [DesignSystemPreviewComponent.kt](app/src/debug/java/dev/emoritz/grosh/ui/compose/preview/DesignSystemPreviewComponent.kt). Open the file in Android Studio's Compose Preview to inspect core colors, all category colors, typography, income/expense amounts, and long amounts with and without a currency symbol. Each example has light and dark variants; typography also has variants at font scale 1.3. These previews use the theme directly and do not require Koin or runtime app navigation.
 

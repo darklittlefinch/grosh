@@ -7,7 +7,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import dev.emoritz.grosh.ui.theme.colors.DarkColors
+import dev.emoritz.grosh.ui.theme.colors.GroshColors
+import dev.emoritz.grosh.ui.theme.colors.LightColors
 import dev.emoritz.grosh.ui.theme.extensions.createMaterialColorScheme
+import dev.emoritz.grosh.ui.theme.shapes.Shapes
+import dev.emoritz.grosh.ui.theme.typography.Typography
 
 private val LocalGroshColors = staticCompositionLocalOf<GroshColors> {
     error("GroshTheme must provide colors.")
@@ -39,6 +44,7 @@ fun GroshTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
+            shapes = Shapes,
             content = content
         )
     }

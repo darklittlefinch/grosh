@@ -23,8 +23,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.emoritz.grosh.ui.theme.GroshCategoryColors
 import dev.emoritz.grosh.ui.theme.GroshTheme
+import dev.emoritz.grosh.ui.theme.colors.GroshCategoryColors
 import dev.emoritz.grosh.ui.theme.extensions.rowAmount
 
 @Preview(name = "Colors - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)

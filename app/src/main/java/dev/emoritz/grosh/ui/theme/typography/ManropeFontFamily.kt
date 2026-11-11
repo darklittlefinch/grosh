@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.ui.theme
+package dev.emoritz.grosh.ui.theme.typography
 
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
