@@ -19,7 +19,7 @@ private val LocalGroshColors = staticCompositionLocalOf<GroshColors> {
 }
 
 /**
- * Provides the current Grosh palette to components without exposing theme selection.
+ * Access point for the current Grosh palette without exposed theme selection.
  */
 object GroshTheme {
 
@@ -30,12 +30,12 @@ object GroshTheme {
 }
 
 /**
- * Applies the same light or dark palette to Grosh and Material components.
+ * Theme wrapper with a shared light or dark palette for Grosh and Material components.
  */
 @Composable
 fun GroshTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
+    darkTheme: Boolean = isSystemInDarkTheme()
 ) {
     val colors = if (darkTheme) DarkColors else LightColors
     val colorScheme = remember(colors) { colors.createMaterialColorScheme() }

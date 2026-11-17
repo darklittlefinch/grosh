@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Defines reusable category colors and the separate aggregated chart segment.
+ * Reusable category color palette with a separate aggregated chart segment.
  * Custom categories use the twelve chromatic colors; gray is reserved for "Other".
  */
 @Immutable

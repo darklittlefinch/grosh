@@ -3,7 +3,7 @@ package dev.emoritz.grosh.ui.theme.dimensions
 import androidx.compose.ui.unit.dp
 
 /**
- * Defines shared dimensions for reusable Grosh UI components.
+ * Shared dimensions for reusable Grosh UI components.
  * Minimum heights allow controls to grow with larger system fonts.
  */
 object GroshDimensions {

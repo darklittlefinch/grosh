@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Defines named UI colors shared by Grosh components and the Material theme.
+ * Named UI colors shared by Grosh components and the Material theme.
  * Fixed accents retain their values in both light and dark themes.
  */
 @Immutable

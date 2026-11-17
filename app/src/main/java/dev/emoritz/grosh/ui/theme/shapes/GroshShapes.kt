@@ -5,7 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
 /**
- * Defines the approved corner shapes shared by Grosh components and the Material theme.
+ * Approved corner shapes shared by Grosh components and the Material theme.
  */
 object GroshShapes {
 

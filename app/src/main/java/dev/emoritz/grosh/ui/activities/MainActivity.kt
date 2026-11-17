@@ -16,9 +16,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            GroshTheme {
+            GroshTheme(content = {
                 MainComponent()
-            }
+            })
         }
     }
 }
