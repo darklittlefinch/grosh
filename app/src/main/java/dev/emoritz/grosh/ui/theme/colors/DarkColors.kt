@@ -75,11 +75,14 @@ private val DarkCategoryPalette = GroshCategoryPalette(
  * Defines the dark Grosh palette, including financial and category colors.
  */
 internal val DarkColors = GroshColors(
-    accent = Color(0xFFBC9CFE),
+    accent = Color(0xFFAF7DFF),
     textOnAccent = Color(0xFF1C1D24),
     accentBackground = Color(0xFF42345D),
     textOnAccentBackground = Color(0xFFDCD0FB),
     accentOnInvertedBackground = Color(0xFF8E3EF3),
+    iconButtonPressedOverlay = Color(0x1F000000),
+    selectedIconButtonPressedOverlay = Color(0x1F000000),
+    disabledSelectedIconButtonBackground = Color(0x4DAF7DFF),
     secondaryAccent = Color(0xFFCFC1E0),
     textOnSecondaryAccent = Color(0xFF33283F),
     secondaryAccentBackground = Color(0xFF4B3E57),

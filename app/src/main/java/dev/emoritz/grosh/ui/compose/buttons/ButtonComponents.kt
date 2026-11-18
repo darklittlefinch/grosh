@@ -1,34 +1,51 @@
 package dev.emoritz.grosh.ui.compose.buttons
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import dev.emoritz.grosh.ui.theme.GroshTheme
+import dev.emoritz.grosh.ui.theme.colors.DarkColors
+import dev.emoritz.grosh.ui.theme.colors.GroshColors
 import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
+import dev.emoritz.grosh.ui.theme.extensions.iconButtonFocusRing
 import dev.emoritz.grosh.ui.theme.shapes.GroshShapes
 
 private const val BUTTON_PRESS_PROGRESS_ANIMATION_LABEL = "Button press progress"
+private const val ICON_BUTTON_CONTAINER_COLOR_ANIMATION_LABEL = "Icon button container color"
 
 /**
  * Filled accent button for the screen's primary action.
@@ -167,6 +184,91 @@ fun DestructiveButtonComponent(
 }
 
 /**
+ * Circular icon button for toolbar, filter, and clear actions.
+ * The caller supplies a filled [selectedIcon] for a selected state.
+ */
+@Composable
+fun IconButtonComponent(
+    icon: Painter,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isEnabled: Boolean = true,
+    isSelected: Boolean = false,
+    selectedIcon: Painter = icon,
+    interactionSource: MutableInteractionSource? = null
+) {
+    val hapticFeedback = LocalHapticFeedback.current
+    val buttonInteractionSource = interactionSource ?: remember { MutableInteractionSource() }
+    val isPressed by buttonInteractionSource.collectIsPressedAsState()
+    val isFocused by buttonInteractionSource.collectIsFocusedAsState()
+    val hasActivePress = isEnabled && isPressed
+
+    val themeColors = GroshTheme.colors
+    val defaultColors = IconButtonDefaults.iconButtonColors(
+        contentColor = themeColors.secondaryText
+    )
+    val colors = createIconButtonColors(
+        themeColors = themeColors,
+        defaultColors = defaultColors,
+        isSelected = isSelected,
+        isPressed = hasActivePress
+    )
+    val painter = if (isSelected) selectedIcon else icon
+
+    // Animate press feedback only; selection and theme changes keep icon/container contrast intact.
+    val containerColor by key(isSelected, isEnabled, themeColors) {
+        animateColorAsState(
+            targetValue = colors.containerColor,
+            animationSpec = tween(),
+            label = ICON_BUTTON_CONTAINER_COLOR_ANIMATION_LABEL
+        )
+    }
+    val animatedColors = colors.copy(containerColor = containerColor)
+
+    val pressProgress by animateFloatAsState(
+        targetValue = if (hasActivePress) 1f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = BUTTON_PRESS_PROGRESS_ANIMATION_LABEL
+    )
+    val cornerSize = remember(pressProgress, isEnabled) {
+        createButtonCornerSize(if (isEnabled) pressProgress else 0f)
+    }
+    val shape = remember(cornerSize) {
+        RoundedCornerShape(cornerSize)
+    }
+
+    // Explicit press colors and the focus ring replace Material's additional state layer.
+    CompositionLocalProvider(LocalRippleConfiguration provides null) {
+        IconButton(
+            onClick = {
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                onClick()
+            },
+            modifier = modifier
+                .size(GroshDimensions.minimumTouchTargetSize)
+                .iconButtonFocusRing(
+                    isVisible = isEnabled && isFocused,
+                    color = themeColors.accent,
+                    cornerSize = cornerSize
+                ),
+            enabled = isEnabled,
+            colors = animatedColors,
+            interactionSource = buttonInteractionSource,
+            shape = shape
+        ) {
+            Icon(
+                painter = painter,
+                contentDescription = null,
+                modifier = Modifier.size(GroshDimensions.iconSize)
+            )
+        }
+    }
+}
+
+/**
  * Shared Material button foundation with morphing corners and haptic feedback.
  */
 @Composable
@@ -180,8 +282,13 @@ private fun ButtonComponent(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding
 ) {
+    val textStyle = MaterialTheme.typography.labelLarge
+    val buttonMinHeight = minHeight.coerceAtLeast(GroshDimensions.minimumTouchTargetSize)
+
+    val hapticFeedback = LocalHapticFeedback.current
     val buttonInteractionSource = interactionSource ?: remember { MutableInteractionSource() }
     val isPressed by buttonInteractionSource.collectIsPressedAsState()
+
     val pressProgress by animateFloatAsState(
         targetValue = if (isEnabled && isPressed) 1f else 0f,
         animationSpec = spring(
@@ -193,9 +300,6 @@ private fun ButtonComponent(
     val shape = remember(pressProgress) {
         RoundedCornerShape(createButtonCornerSize(pressProgress))
     }
-    val hapticFeedback = LocalHapticFeedback.current
-    val textStyle = MaterialTheme.typography.labelLarge
-    val buttonMinHeight = minHeight.coerceAtLeast(GroshDimensions.minimumTouchTargetSize)
 
     Button(
         onClick = {
@@ -215,6 +319,54 @@ private fun ButtonComponent(
     ) {
         Text(text = text, textAlign = TextAlign.Center, style = textStyle)
     }
+}
+
+private fun createIconButtonColors(
+    themeColors: GroshColors,
+    defaultColors: IconButtonColors,
+    isSelected: Boolean,
+    isPressed: Boolean
+): IconButtonColors {
+    val isDarkTheme = themeColors === DarkColors
+
+    val regularContainerColor = if (isDarkTheme) {
+        themeColors.mutedBackground
+    } else {
+        themeColors.accentBackground
+    }
+    val containerColor = if (isSelected) themeColors.accent else regularContainerColor
+    val contentColor = if (isSelected) themeColors.textOnAccent else themeColors.accent
+
+    val pressedOverlayColor = if (isSelected) {
+        themeColors.selectedIconButtonPressedOverlay
+    } else {
+        themeColors.iconButtonPressedOverlay
+    }
+
+    val resolvedContainerColor = if (isPressed) {
+        pressedOverlayColor.compositeOver(containerColor)
+    } else {
+        containerColor
+    }
+
+    val disabledContainerColor = if (isSelected) {
+        themeColors.disabledSelectedIconButtonBackground
+    } else {
+        themeColors.mutedBackground
+    }
+
+    val disabledContentColor = if (isSelected) {
+        themeColors.textOnAccent
+    } else {
+        defaultColors.disabledContentColor
+    }
+
+    return defaultColors.copy(
+        containerColor = resolvedContainerColor,
+        contentColor = contentColor,
+        disabledContainerColor = disabledContainerColor,
+        disabledContentColor = disabledContentColor
+    )
 }
 
 private fun createButtonCornerSize(pressProgress: Float): CornerSize = object : CornerSize {
