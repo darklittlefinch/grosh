@@ -30,7 +30,7 @@ import dev.emoritz.grosh.ui.theme.extensions.rowAmount
 @Preview(name = "Colors - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Colors - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
 @Composable
-private fun ColorsPreviewComponent() {
+private fun ColorPaletteComponentPreview() {
     GroshTheme(content = {
         ColorPaletteComponent()
     })
@@ -39,7 +39,7 @@ private fun ColorsPreviewComponent() {
 @Preview(name = "Categories - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Categories - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
 @Composable
-private fun CategoriesPreviewComponent() {
+private fun CategoryPaletteComponentPreview() {
     GroshTheme(content = {
         CategoryPaletteComponent()
     })
@@ -60,7 +60,7 @@ private fun CategoriesPreviewComponent() {
     fontScale = 1.3f
 )
 @Composable
-private fun TypographyPreviewComponent() {
+private fun TypographySamplesComponentPreview() {
     GroshTheme(content = {
         TypographySamplesComponent()
     })
@@ -94,7 +94,7 @@ private fun ColorPaletteComponent() {
         )
     }
 
-    PreviewSectionComponent(title = "Core colors", content = {
+    SectionComponentPreview(title = "Core colors", content = {
         samples.forEach { (name, color) ->
             ColorSampleComponent(name = name, color = color)
         }
@@ -124,7 +124,7 @@ private fun CategoryPaletteComponent() {
         )
     }
 
-    PreviewSectionComponent(title = "Category colors", content = {
+    SectionComponentPreview(title = "Category colors", content = {
         Text(
             text = "Chart segment and category icon colors",
             color = colors.secondaryText,
@@ -162,7 +162,7 @@ private fun TypographySamplesComponent() {
         )
     }
 
-    PreviewSectionComponent(title = "Manrope typography", content = {
+    SectionComponentPreview(title = "Manrope typography", content = {
         samples.forEach { (name, text, style) ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(text = name, color = colors.secondaryText, style = typography.labelMedium)
@@ -239,7 +239,7 @@ private fun CategorySampleComponent(
 }
 
 @Composable
-private fun PreviewSectionComponent(
+private fun SectionComponentPreview(
     title: String,
     content: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier
