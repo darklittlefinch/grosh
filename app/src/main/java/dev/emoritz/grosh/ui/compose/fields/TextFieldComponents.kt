@@ -26,12 +26,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.sp
 import dev.emoritz.grosh.R
 import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 import dev.emoritz.grosh.ui.theme.shapes.GroshShapes
 
 private const val INVALID_MAX_LENGTH_MESSAGE = "maxLength must be at least zero"
+private const val INVALID_FRACTION_DIGITS_MESSAGE = "maxFractionDigits must be at least zero"
 
 /**
  * Outlined text field with a floating label, supporting text, error, counter, and clear action.
@@ -49,11 +56,14 @@ fun TextFieldComponent(
     isReadOnly: Boolean = false,
     isSingleLine: Boolean = true,
     placeholder: String? = null,
+    suffix: String? = null,
     supportingText: String? = null,
     errorText: String? = null,
     maxLength: Int = Int.MAX_VALUE,
     hasCounter: Boolean = true,
     hasClearButton: Boolean = true,
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     interactionSource: MutableInteractionSource? = null
@@ -80,7 +90,7 @@ fun TextFieldComponent(
         isFocused -> colors.focusedTextColor
         else -> colors.unfocusedTextColor
     }
-    val textStyle = typography.bodyLarge.copy(color = textColor)
+    val resolvedTextStyle = textStyle.copy(color = textColor)
     val cursorColor = if (hasError) colors.errorCursorColor else colors.cursorColor
 
     val labelTopPadding = with(LocalDensity.current) {
@@ -111,11 +121,12 @@ fun TextFieldComponent(
                 ),
             enabled = isEnabled,
             readOnly = isReadOnly,
-            textStyle = textStyle,
+            textStyle = resolvedTextStyle,
             cursorBrush = SolidColor(cursorColor),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             singleLine = isSingleLine,
+            visualTransformation = visualTransformation,
             interactionSource = fieldInteractionSource,
             decorationBox = { innerTextField ->
                 OutlinedTextFieldDefaults.DecorationBox(
@@ -123,12 +134,17 @@ fun TextFieldComponent(
                     innerTextField = innerTextField,
                     enabled = isEnabled,
                     singleLine = isSingleLine,
-                    visualTransformation = VisualTransformation.None,
+                    visualTransformation = visualTransformation,
                     interactionSource = fieldInteractionSource,
                     isError = hasError,
                     label = { Text(text = label) },
                     placeholder = if (placeholder != null) {
-                        { Text(text = placeholder) }
+                        { Text(text = placeholder, style = textStyle) }
+                    } else {
+                        null
+                    },
+                    suffix = if (suffix != null) {
+                        { Text(text = suffix, style = textStyle, maxLines = 1) }
                     } else {
                         null
                     },
@@ -163,6 +179,70 @@ fun TextFieldComponent(
             }
         )
     }
+}
+
+/**
+ * Large outlined amount field with grouped digits, a decimal keyboard, and an optional currency.
+ * [value] remains an ungrouped editing string, including incomplete values such as "12," or "-".
+ * Both decimal separators are accepted; the visible separator is always a comma.
+ * [maxFractionDigits] comes from the selected currency. Numeric conversion and business validation
+ * belong to the caller; this field neither rounds amounts nor limits their integer part.
+ */
+@Composable
+fun AmountTextFieldComponent(
+    value: String,
+    label: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    currency: String? = null,
+    maxFractionDigits: Int = 2,
+    isEnabled: Boolean = true,
+    isReadOnly: Boolean = false,
+    placeholder: String? = null,
+    supportingText: String? = null,
+    errorText: String? = null,
+    hasClearButton: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    interactionSource: MutableInteractionSource? = null
+) {
+    require(maxFractionDigits >= 0) { INVALID_FRACTION_DIGITS_MESSAGE }
+
+    val visualTransformation = remember { createAmountVisualTransformation() }
+    val amountKeyboardOptions = keyboardOptions.copy(keyboardType = KeyboardType.Decimal)
+
+    val typography = MaterialTheme.typography
+    val amountTextStyle = typography.headlineSmall.copy(
+        fontSize = 20.sp,
+        lineHeight = typography.titleLarge.lineHeight
+    )
+
+    TextFieldComponent(
+        value = value,
+        label = label,
+        onValueChange = { newValue ->
+            val amount = newValue.filterNot { it == ' ' || it == '\u00A0' || it == '\u202F' }
+
+            if (isValidAmountInput(amount, maxFractionDigits)) {
+                onValueChange(amount)
+            }
+        },
+        modifier = modifier,
+        isEnabled = isEnabled,
+        isReadOnly = isReadOnly,
+        isSingleLine = true,
+        placeholder = placeholder,
+        suffix = currency,
+        supportingText = supportingText,
+        errorText = errorText,
+        hasCounter = false,
+        hasClearButton = hasClearButton,
+        textStyle = amountTextStyle,
+        visualTransformation = visualTransformation,
+        keyboardOptions = amountKeyboardOptions,
+        keyboardActions = keyboardActions,
+        interactionSource = interactionSource
+    )
 }
 
 /**
@@ -210,5 +290,86 @@ private fun TextFieldClearButtonComponent(
             contentDescription = null,
             modifier = Modifier.size(GroshDimensions.iconSize)
         )
+    }
+}
+
+private fun isValidAmountInput(value: String, maxFractionDigits: Int): Boolean {
+    var hasDecimalSeparator = false
+    var fractionDigits = 0
+
+    value.forEachIndexed { index, character ->
+        when {
+            character in '0'..'9' -> {
+                if (hasDecimalSeparator) {
+                    fractionDigits++
+
+                    if (fractionDigits > maxFractionDigits) {
+                        return false
+                    }
+                }
+            }
+            character == '-' && index == 0 -> Unit
+            (character == ',' || character == '.') && hasDecimalSeparator.not() &&
+                maxFractionDigits > 0 -> hasDecimalSeparator = true
+            else -> return false
+        }
+    }
+
+    return true
+}
+
+private fun createAmountVisualTransformation(): VisualTransformation {
+    return VisualTransformation { text ->
+        val value = text.text
+
+        // Preserve externally supplied invalid values so the caller can explain them with an error.
+        if (isValidAmountInput(value, Int.MAX_VALUE).not()) {
+            return@VisualTransformation TransformedText(text, OffsetMapping.Identity)
+        }
+
+        val decimalIndex = value.indexOfFirst { it == ',' || it == '.' }
+        val integerEnd = if (decimalIndex >= 0) decimalIndex else value.length
+        val integerStart = if (value.startsWith('-')) 1 else 0
+
+        val formatted = StringBuilder()
+        val originalOffsets = IntArray(value.length + 1)
+        val transformedOffsets = mutableListOf(0)
+
+        value.forEachIndexed { index, character ->
+            val hasGroupingSpace = index > integerStart && index < integerEnd &&
+                (integerEnd - index) % 3 == 0
+
+            if (hasGroupingSpace) {
+                formatted.append(' ')
+                transformedOffsets.add(index)
+            }
+
+            originalOffsets[index] = formatted.length
+            formatted.append(if (character == '.') ',' else character)
+            transformedOffsets.add(index + 1)
+        }
+
+        originalOffsets[value.length] = formatted.length
+
+        TransformedText(
+            text = AnnotatedString(formatted.toString()),
+            offsetMapping = createAmountOffsetMapping(
+                originalOffsets = originalOffsets,
+                transformedOffsets = transformedOffsets.toIntArray()
+            )
+        )
+    }
+}
+
+private fun createAmountOffsetMapping(
+    originalOffsets: IntArray,
+    transformedOffsets: IntArray
+): OffsetMapping {
+    // Both edges of a grouping space refer to the same raw cursor position.
+    return object : OffsetMapping {
+
+        override fun originalToTransformed(offset: Int): Int = originalOffsets[offset]
+
+        override fun transformedToOriginal(offset: Int): Int = transformedOffsets[offset]
     }
 }
