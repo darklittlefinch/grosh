@@ -78,6 +78,29 @@ Icon button opacity is encoded directly in palette colors: `iconButtonPressedOve
 
 Focused icon buttons have a 2 dp `accent` ring with a 2 dp gap outside the container. The ring follows the animated corner radius, including during a simultaneous press, and does not participate in measurement or layout. Material focus interactions drive the ring; Material's additional ripple/state layer stays disabled locally because press and focus feedback are explicit. The icon button previews also include a focused-and-pressed row, using the component's real interaction source rather than separate sample drawing.
 
+`TextFieldComponent` in `ui.compose.fields` provides a Material outlined field with 12 dp corners,
+a 56 dp minimum container height, a floating label, an optional placeholder, supporting text, and
+a character counter. It uses Material's `DecorationBox` and `Container` over `BasicTextField` so an
+error has a 2 dp border even without focus; the normal border is 1 dp and the focused border is 2 dp.
+Pass `value`, `label`, and `onValueChange` from the caller. A nonblank `errorText` marks the error and
+replaces the hint. Native keyboard options/actions, read-only and disabled states are supported.
+
+`maxLength` is a non-null `Int` with an `Int.MAX_VALUE` default, which leaves input unrestricted and
+hides the counter. A screen can supply its Remote Config limit; the component has no field-specific
+limits. It counts UTF-16 code units, matching Compose's native length filter.
+Oversized user edits are rejected as a whole; externally supplied values are preserved, and deletions
+can reduce an existing overflow. The counter can be hidden with `hasCounter = false`. A nonempty,
+focused, enabled, editable field shows a clear action that calls `onValueChange("")` without owning
+the text state. The clear icon uses `contentDescription = null` according to the project convention.
+
+Field examples live in
+[TextFieldComponentPreview.kt](app/src/debug/java/dev/emoritz/grosh/ui/compose/preview/TextFieldComponentPreview.kt).
+They cover empty, filled, focused, error, focused-error, disabled, read-only, and long-content states
+in both themes at font scales 1.0 and 1.3. Focus samples and the editable example use interactive
+preview; no Koin setup is required. The main clear icon is adapted from Google's
+[Material Symbols Rounded cancel](https://github.com/google/material-design-icons/tree/master/symbols/web/cancel/materialsymbolsrounded)
+under the existing [Material Icons license](third_party/material-symbols/MATERIAL_ICONS_LICENSE).
+
 Debug-only examples live in [DesignSystemComponentsPreview.kt](app/src/debug/java/dev/emoritz/grosh/ui/compose/preview/DesignSystemComponentsPreview.kt). Open the file in Android Studio's Compose Preview to inspect core colors, all category colors, typography, income/expense amounts, and long amounts with and without a currency symbol. Each example has light and dark variants; typography also has variants at font scale 1.3. These previews use the theme directly and do not require Koin or runtime app navigation.
 
 The theme uses stable Material 3 APIs. `MaterialExpressiveTheme` and `MotionScheme.expressive()` are deferred until available in a stable release, in accordance with the project's dependency policy. The profile theme selector and persistence of the user's choice belong to the profile feature.
