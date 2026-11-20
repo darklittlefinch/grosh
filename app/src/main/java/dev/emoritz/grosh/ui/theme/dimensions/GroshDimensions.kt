@@ -17,6 +17,14 @@ object GroshDimensions {
     val pinDotSize = 12.dp
     val pinErrorShakeDistance = 8.dp
     val pinErrorSettleDistance = 5.dp
+
+    val switchTrackWidth = 52.dp
+    val switchTrackHeight = 32.dp
+    val switchUncheckedThumbSize = 16.dp
+    val switchCheckedThumbSize = 24.dp
+    val switchPressedThumbSize = 28.dp
+    val switchFocusRingGap = 2.dp
+
     val contentPadding = 16.dp
     val listContentPadding = 8.dp
     val spacingUnit = 4.dp

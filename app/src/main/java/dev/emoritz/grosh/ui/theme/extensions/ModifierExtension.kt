@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.Dp
 import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 
 /**
@@ -17,12 +18,27 @@ fun Modifier.iconButtonFocusRing(
     isVisible: Boolean,
     color: Color,
     cornerSize: CornerSize
+): Modifier = focusRing(
+    isVisible = isVisible,
+    color = color,
+    cornerSize = cornerSize,
+    gap = GroshDimensions.iconButtonFocusRingGap
+)
+
+/**
+ * Draws a shared focus outline outside the container without changing its measured bounds.
+ */
+fun Modifier.focusRing(
+    isVisible: Boolean,
+    color: Color,
+    cornerSize: CornerSize,
+    gap: Dp
 ): Modifier = drawWithContent {
     drawContent()
 
     if (isVisible) {
         val strokeWidth = GroshDimensions.emphasizedBorderWidth.toPx()
-        val outset = GroshDimensions.iconButtonFocusRingGap.toPx() + strokeWidth / 2f
+        val outset = gap.toPx() + strokeWidth / 2f
 
         // Expand the corner radius with the bounds to keep the gap uniform during press morphing.
         val radius = cornerSize.toPx(size, this) + outset
