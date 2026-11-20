@@ -14,6 +14,7 @@ object GroshDimensions {
     val controlMinHeight = 56.dp
 
     val iconSize = 24.dp
+    val pinDotSize = 12.dp
     val contentPadding = 16.dp
     val listContentPadding = 8.dp
     val spacingUnit = 4.dp
