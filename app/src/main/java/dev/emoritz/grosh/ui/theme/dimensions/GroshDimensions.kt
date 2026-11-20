@@ -15,6 +15,8 @@ object GroshDimensions {
 
     val iconSize = 24.dp
     val pinDotSize = 12.dp
+    val pinErrorShakeDistance = 8.dp
+    val pinErrorSettleDistance = 5.dp
     val contentPadding = 16.dp
     val listContentPadding = 8.dp
     val spacingUnit = 4.dp
