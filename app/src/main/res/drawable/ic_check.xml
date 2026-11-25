@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Adapted from Material Symbols Rounded check, weight 400, FILL 0.
+    SVG coordinates translated for VectorDrawable.
+    See third_party/material-symbols/MATERIAL_ICONS_LICENSE.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="m382,-354 339,-339q12,-12 28,-12t28,12q12,12 12,28.5T777,-636
+                L410,-268q-12,12 -28,12t-28,-12L182,-440q-12,-12 -11.5,-28.5T183,-497
+                q12,-12 28.5,-12t28.5,12l142,143Z" />
+    </group>
+</vector>
