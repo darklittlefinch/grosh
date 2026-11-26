@@ -18,12 +18,13 @@ import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 fun Modifier.iconButtonFocusRing(
     isVisible: Boolean,
     color: Color,
-    cornerSize: CornerSize
+    cornerSize: CornerSize,
+    gap: Dp = GroshDimensions.iconButtonFocusRingGap
 ): Modifier = focusRing(
     isVisible = isVisible,
     color = color,
     cornerSize = cornerSize,
-    gap = GroshDimensions.iconButtonFocusRingGap
+    gap = gap
 )
 
 /**

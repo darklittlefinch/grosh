@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -19,7 +20,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +30,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -38,7 +39,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import dev.emoritz.grosh.ui.theme.GroshTheme
-import dev.emoritz.grosh.ui.theme.colors.DarkColors
 import dev.emoritz.grosh.ui.theme.colors.GroshColors
 import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 import dev.emoritz.grosh.ui.theme.extensions.iconButtonFocusRing
@@ -204,12 +204,8 @@ fun IconButtonComponent(
     val hasActivePress = isEnabled && isPressed
 
     val themeColors = GroshTheme.colors
-    val defaultColors = IconButtonDefaults.iconButtonColors(
-        contentColor = themeColors.secondaryText
-    )
     val colors = createIconButtonColors(
         themeColors = themeColors,
-        defaultColors = defaultColors,
         isSelected = isSelected,
         isPressed = hasActivePress
     )
@@ -240,6 +236,19 @@ fun IconButtonComponent(
         RoundedCornerShape(cornerSize)
     }
 
+    val borderColor = if (isEnabled) colors.contentColor else colors.disabledContentColor
+    val borderModifier = if (isSelected) {
+        Modifier
+    } else {
+        Modifier.border(GroshDimensions.emphasizedBorderWidth, borderColor, shape)
+    }
+
+    val focusRingGap = if (isSelected) {
+        GroshDimensions.iconButtonFocusRingGap
+    } else {
+        GroshDimensions.outlinedIconButtonFocusRingGap
+    }
+
     // Explicit press colors and the focus ring replace Material's additional state layer.
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
         IconButton(
@@ -252,8 +261,10 @@ fun IconButtonComponent(
                 .iconButtonFocusRing(
                     isVisible = isEnabled && isFocused,
                     color = themeColors.accent,
-                    cornerSize = cornerSize
-                ),
+                    cornerSize = cornerSize,
+                    gap = focusRingGap
+                )
+                .then(borderModifier),
             enabled = isEnabled,
             colors = animatedColors,
             interactionSource = buttonInteractionSource,
@@ -323,18 +334,10 @@ private fun ButtonComponent(
 
 private fun createIconButtonColors(
     themeColors: GroshColors,
-    defaultColors: IconButtonColors,
     isSelected: Boolean,
     isPressed: Boolean
 ): IconButtonColors {
-    val isDarkTheme = themeColors === DarkColors
-
-    val regularContainerColor = if (isDarkTheme) {
-        themeColors.mutedBackground
-    } else {
-        themeColors.accentBackground
-    }
-    val containerColor = if (isSelected) themeColors.accent else regularContainerColor
+    val containerColor = if (isSelected) themeColors.accent else themeColors.accentBackground
     val contentColor = if (isSelected) themeColors.textOnAccent else themeColors.accent
 
     val pressedOverlayColor = if (isSelected) {
@@ -343,25 +346,25 @@ private fun createIconButtonColors(
         themeColors.iconButtonPressedOverlay
     }
 
-    val resolvedContainerColor = if (isPressed) {
-        pressedOverlayColor.compositeOver(containerColor)
-    } else {
-        containerColor
+    val resolvedContainerColor = when {
+        isPressed -> pressedOverlayColor.compositeOver(containerColor)
+        isSelected -> containerColor
+        else -> containerColor.copy(alpha = 0f)
     }
 
     val disabledContainerColor = if (isSelected) {
         themeColors.disabledSelectedBackground
     } else {
-        themeColors.mutedBackground
+        Color.Transparent
     }
 
     val disabledContentColor = if (isSelected) {
         themeColors.textOnAccent
     } else {
-        defaultColors.disabledContentColor
+        themeColors.disabledSelectedBackground
     }
 
-    return defaultColors.copy(
+    return IconButtonColors(
         containerColor = resolvedContainerColor,
         contentColor = contentColor,
         disabledContainerColor = disabledContainerColor,

@@ -33,4 +33,5 @@ object GroshDimensions {
     val borderWidth = 1.dp
     val emphasizedBorderWidth = 2.dp
     val iconButtonFocusRingGap = 2.dp
+    val outlinedIconButtonFocusRingGap = 3.dp
 }
