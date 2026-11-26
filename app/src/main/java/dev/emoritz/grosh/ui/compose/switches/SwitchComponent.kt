@@ -141,10 +141,10 @@ fun SwitchComponent(
         uncheckedTrackColor = defaultColors.checkedThumbColor,
         uncheckedBorderColor = themeColors.accent,
         disabledCheckedThumbColor = disabledCheckedThumbColor,
-        disabledCheckedTrackColor = themeColors.disabledSelectedIconButtonBackground,
+        disabledCheckedTrackColor = themeColors.disabledSelectedBackground,
         disabledUncheckedTrackColor = disabledUncheckedTrackColor,
-        disabledUncheckedThumbColor = themeColors.disabledSelectedIconButtonBackground,
-        disabledUncheckedBorderColor = themeColors.disabledSelectedIconButtonBackground
+        disabledUncheckedThumbColor = themeColors.disabledSelectedBackground,
+        disabledUncheckedBorderColor = themeColors.disabledSelectedBackground
     )
     val checkedTrackColor = if (isEnabled) {
         colors.checkedTrackColor

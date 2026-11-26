@@ -350,7 +350,7 @@ private fun createIconButtonColors(
     }
 
     val disabledContainerColor = if (isSelected) {
-        themeColors.disabledSelectedIconButtonBackground
+        themeColors.disabledSelectedBackground
     } else {
         themeColors.mutedBackground
     }

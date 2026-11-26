@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 
 /**
@@ -26,13 +27,14 @@ fun Modifier.iconButtonFocusRing(
 )
 
 /**
- * Draws a shared focus outline outside the container without changing its measured bounds.
+ * Draws a focus outline around the container or a smaller centered control inside its touch target.
  */
 fun Modifier.focusRing(
     isVisible: Boolean,
     color: Color,
     cornerSize: CornerSize,
-    gap: Dp
+    gap: Dp,
+    controlSize: DpSize? = null
 ): Modifier = drawWithContent {
     drawContent()
 
@@ -41,12 +43,16 @@ fun Modifier.focusRing(
         val outset = gap.toPx() + strokeWidth / 2f
 
         // Expand the corner radius with the bounds to keep the gap uniform during press morphing.
-        val radius = cornerSize.toPx(size, this) + outset
-        val ringSize = Size(width = size.width + outset * 2f, height = size.height + outset * 2f)
+        val bounds = controlSize?.toSize() ?: size
+        val radius = cornerSize.toPx(bounds, this) + outset
+        val ringSize = Size(
+            width = bounds.width + outset * 2f,
+            height = bounds.height + outset * 2f
+        )
 
         drawRoundRect(
             color = color,
-            topLeft = Offset(x = -outset, y = -outset),
+            topLeft = Offset(center.x - ringSize.width / 2f, center.y - ringSize.height / 2f),
             size = ringSize,
             cornerRadius = CornerRadius(x = radius, y = radius),
             style = Stroke(width = strokeWidth)

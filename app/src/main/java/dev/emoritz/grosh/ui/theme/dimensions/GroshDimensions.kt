@@ -14,6 +14,8 @@ object GroshDimensions {
     val controlMinHeight = 56.dp
 
     val iconSize = 24.dp
+    val checkboxSize = 20.dp
+    val checkboxCornerRadius = 2.dp
     val pinDotSize = 12.dp
     val pinErrorShakeDistance = 8.dp
     val pinErrorSettleDistance = 5.dp

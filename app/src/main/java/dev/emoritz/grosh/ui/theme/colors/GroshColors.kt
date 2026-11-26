@@ -16,7 +16,7 @@ data class GroshColors(
     val accentOnInvertedBackground: Color,
     val iconButtonPressedOverlay: Color,
     val selectedIconButtonPressedOverlay: Color,
-    val disabledSelectedIconButtonBackground: Color,
+    val disabledSelectedBackground: Color,
     val secondaryAccent: Color,
     val textOnSecondaryAccent: Color,
     val secondaryAccentBackground: Color,

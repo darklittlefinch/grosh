@@ -176,7 +176,7 @@ private fun ChipInteractionComponent(
         selectedLabelColor = themeColors.textOnAccent,
         selectedLeadingIconColor = themeColors.textOnAccent,
         selectedTrailingIconColor = themeColors.textOnAccent,
-        disabledSelectedContainerColor = themeColors.disabledSelectedIconButtonBackground
+        disabledSelectedContainerColor = themeColors.disabledSelectedBackground
     )
 
     val ripple = if (isEnabled) {
