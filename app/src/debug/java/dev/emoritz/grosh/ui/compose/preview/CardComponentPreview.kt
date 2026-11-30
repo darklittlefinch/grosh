@@ -17,18 +17,6 @@ import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 
 @Preview(name = "Card - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Card - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Card - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Card - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun CardComponentPreview() {
     GroshTheme(content = {

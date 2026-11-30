@@ -28,18 +28,6 @@ import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 
 @Preview(name = "Buttons - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Buttons - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Buttons - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Buttons - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun ButtonComponentsPreview() {
     GroshTheme(content = {
@@ -53,18 +41,6 @@ private fun ButtonComponentsPreview() {
 
 @Preview(name = "Button sizes - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Button sizes - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Button sizes - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Button sizes - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun SizingButtonComponentsPreview() {
     GroshTheme(content = {
@@ -85,18 +61,6 @@ private fun SizingButtonComponentsPreview() {
 
 @Preview(name = "Button interactions - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Button interactions - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Button interactions - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Button interactions - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun InteractionButtonComponentsPreview() {
     val pressedInteractionSource = remember { MutableInteractionSource() }

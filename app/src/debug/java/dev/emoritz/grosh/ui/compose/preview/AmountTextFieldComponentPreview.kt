@@ -26,18 +26,6 @@ import dev.emoritz.grosh.ui.theme.dimensions.GroshDimensions
 
 @Preview(name = "Amount field - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Amount field - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Amount field - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Amount field - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun AmountTextFieldComponentPreview() {
     val focusedInteractionSource = remember { MutableInteractionSource() }
@@ -125,18 +113,6 @@ private fun AmountTextFieldComponentPreview() {
 
 @Preview(name = "Editable amount - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Editable amount - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Editable amount - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Editable amount - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun EditableAmountTextFieldComponentPreview() {
     var amount by remember { mutableStateOf("12500,50") }

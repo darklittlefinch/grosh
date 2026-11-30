@@ -37,18 +37,6 @@ private const val PREVIEW_PIN_ERROR = "Incorrect PIN. Try again."
 
 @Preview(name = "PIN input - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "PIN input - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "PIN input - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "PIN input - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun PinInputComponentPreview() {
     GroshTheme(content = {
@@ -89,20 +77,6 @@ private fun PinInputComponentPreview() {
     uiMode = Configuration.UI_MODE_NIGHT_YES,
     widthDp = 360,
     heightDp = 640
-)
-@Preview(
-    name = "Editable PIN input - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    heightDp = 640,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Editable PIN input - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    heightDp = 640,
-    fontScale = 1.3f
 )
 @Composable
 private fun EditablePinInputComponentPreview() {

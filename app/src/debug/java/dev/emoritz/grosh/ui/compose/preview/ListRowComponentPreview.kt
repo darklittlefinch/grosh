@@ -28,18 +28,6 @@ import dev.emoritz.grosh.ui.theme.extensions.rowAmount
 
 @Preview(name = "List rows - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "List rows - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "List rows - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "List rows - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
 private fun ListRowComponentPreview() {
     var isBalanceVisible by remember { mutableStateOf(true) }
