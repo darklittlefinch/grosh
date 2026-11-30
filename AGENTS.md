@@ -19,6 +19,10 @@ The general working rules (naming, architecture, code style, and reviews) are de
 * Keep all `Modifier` extension functions in `ui.theme.extensions.ModifierExtension.kt`. Add new `Modifier` extensions to this file rather than creating separate files.
 * Add packages to Git when they contain source files. Do not add placeholder files solely to track empty directories.
 
+## Compose
+
+* Keep app components independent of Compose Preview. Keep preview-only parameters, state, and behavior in `@Preview` functions or their helpers. Do not check preview mode in app components, including through `LocalInspectionMode`.
+
 ## Branch workflow
 
 Branches use two prefixes: `version/` and `task/`.

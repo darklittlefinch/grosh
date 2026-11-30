@@ -28,6 +28,7 @@ data class GroshColors(
     val screenBackground: Color,
     val primaryText: Color,
     val cardBackground: Color,
+    val dialogBackground: Color,
     val mutedBackground: Color,
     val secondaryText: Color,
     val invertedBackground: Color,

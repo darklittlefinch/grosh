@@ -29,6 +29,8 @@ object GroshDimensions {
 
     val contentPadding = 16.dp
     val listContentPadding = 8.dp
+    val dialogMaxWidth = 312.dp
+    val dialogContentPadding = 24.dp
     val spacingUnit = 4.dp
     val borderWidth = 1.dp
     val emphasizedBorderWidth = 2.dp

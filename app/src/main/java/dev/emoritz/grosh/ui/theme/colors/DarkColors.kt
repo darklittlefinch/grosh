@@ -94,6 +94,7 @@ internal val DarkColors = GroshColors(
     screenBackground = Color(0xFF1C1D24),
     primaryText = Color(0xFFE6E7EE),
     cardBackground = Color(0xFF262833),
+    dialogBackground = Color(0xFF2F3140),
     mutedBackground = Color(0xFF3B3E4E),
     secondaryText = Color(0xFFB9BCCB),
     invertedBackground = Color(0xFFF5F6FA),
