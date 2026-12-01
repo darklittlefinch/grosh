@@ -2,6 +2,13 @@ package dev.emoritz.grosh.ui.compose
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -9,9 +16,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.IntState
 import androidx.compose.runtime.LaunchedEffect
@@ -22,7 +34,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -32,14 +46,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import dev.emoritz.grosh.R
+import dev.emoritz.grosh.ui.compose.navigation.NavigationRoutes
 import dev.emoritz.grosh.ui.compose.tabs.NavigationTab
 import dev.emoritz.grosh.ui.compose.tabs.NavigationTabBarComponent
 import dev.emoritz.grosh.ui.theme.GroshTheme
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
-
-private const val NEW_OPERATION_ROUTE = "new_operation"
 
 /**
  * Root layout with the app navigation host and floating tab bar.
@@ -78,13 +91,17 @@ fun MainComponent(modifier: Modifier = Modifier) {
                             tabScrollToTopRequestsFlow.tryEmit(tab)
                         } else {
                             navController.navigate(tab.route) {
-                                popUpTo(NavigationTab.HOME.route) { saveState = true }
+                                popUpTo(NavigationRoutes.HOME) { saveState = true }
                                 launchSingleTop = true
                                 restoreState = true
                             }
                         }
                     },
-                    onAddOperationClick = {},
+                    onAddOperationClick = {
+                        navController.navigate(NavigationRoutes.NEW_OPERATION) {
+                            launchSingleTop = true
+                        }
+                    },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .onSizeChanged { tabBarHeight.intValue = it.height }
@@ -107,8 +124,50 @@ private fun MainNavHostComponent(
 ) {
     NavHost(
         navController = navController,
-        startDestination = NavigationTab.HOME.route,
-        modifier = modifier
+        startDestination = NavigationRoutes.HOME,
+        modifier = modifier,
+        enterTransition = {
+            if (targetState.destination.route == NavigationRoutes.NEW_OPERATION) {
+                slideInVertically(initialOffsetY = { it })
+            } else {
+                fadeIn()
+            }
+        },
+        exitTransition = {
+            if (targetState.destination.route == NavigationRoutes.NEW_OPERATION) {
+                ExitTransition.None
+            } else {
+                fadeOut()
+            }
+        },
+        popEnterTransition = {
+            if (initialState.destination.route == NavigationRoutes.NEW_OPERATION) {
+                EnterTransition.None
+            } else {
+                fadeIn()
+            }
+        },
+        popExitTransition = {
+            if (initialState.destination.route == NavigationRoutes.NEW_OPERATION) {
+                slideOutVertically(targetOffsetY = { it })
+            } else {
+                fadeOut()
+            }
+        },
+        predictivePopEnterTransition = {
+            if (initialState.destination.route == NavigationRoutes.NEW_OPERATION) {
+                EnterTransition.None
+            } else {
+                fadeIn()
+            }
+        },
+        predictivePopExitTransition = {
+            if (initialState.destination.route == NavigationRoutes.NEW_OPERATION) {
+                slideOutVertically(targetOffsetY = { it })
+            } else {
+                fadeOut()
+            }
+        }
     ) {
         NavigationTab.entries.forEach { tab ->
             composable(tab.route) {
@@ -124,9 +183,48 @@ private fun MainNavHostComponent(
             }
         }
 
-        composable(NEW_OPERATION_ROUTE) {
-            DestinationPlaceholderComponent(R.string.navigation_new_operation)
+        composable(NavigationRoutes.NEW_OPERATION) {
+            NewOperationPlaceholderComponent(
+                onClose = { navController.popBackStack(NavigationRoutes.NEW_OPERATION, inclusive = true) }
+            )
         }
+    }
+}
+
+/**
+ * Full-screen new operation placeholder with a modal top bar.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NewOperationPlaceholderComponent(
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = GroshTheme.colors
+
+    Box(modifier = modifier.fillMaxSize().background(colors.screenBackground)) {
+        TopAppBar(
+            title = {
+                Text(
+                    text = stringResource(R.string.navigation_new_operation),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
+            navigationIcon = {
+                IconButton(onClick = onClose) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_close),
+                        contentDescription = null
+                    )
+                }
+            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = colors.screenBackground,
+                navigationIconContentColor = colors.primaryText,
+                titleContentColor = colors.primaryText
+            )
+        )
     }
 }
 
