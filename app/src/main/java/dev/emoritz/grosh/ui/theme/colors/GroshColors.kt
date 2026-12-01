@@ -1,10 +1,10 @@
-package dev.emoritz.grosh.ui.theme
+package dev.emoritz.grosh.ui.theme.colors
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Defines named UI colors shared by Grosh components and the Material theme.
+ * Named UI colors shared by Grosh components and the Material theme.
  * Fixed accents retain their values in both light and dark themes.
  */
 @Immutable
@@ -14,6 +14,9 @@ data class GroshColors(
     val accentBackground: Color,
     val textOnAccentBackground: Color,
     val accentOnInvertedBackground: Color,
+    val iconButtonPressedOverlay: Color,
+    val selectedIconButtonPressedOverlay: Color,
+    val disabledSelectedBackground: Color,
     val secondaryAccent: Color,
     val textOnSecondaryAccent: Color,
     val secondaryAccentBackground: Color,
@@ -25,6 +28,7 @@ data class GroshColors(
     val screenBackground: Color,
     val primaryText: Color,
     val cardBackground: Color,
+    val dialogBackground: Color,
     val mutedBackground: Color,
     val secondaryText: Color,
     val invertedBackground: Color,

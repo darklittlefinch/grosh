@@ -23,47 +23,35 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.emoritz.grosh.ui.theme.GroshCategoryColors
 import dev.emoritz.grosh.ui.theme.GroshTheme
+import dev.emoritz.grosh.ui.theme.colors.GroshCategoryColors
 import dev.emoritz.grosh.ui.theme.extensions.rowAmount
 
 @Preview(name = "Colors - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Colors - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
 @Composable
-private fun ColorsPreviewComponent() {
-    GroshTheme {
+private fun ColorPaletteComponentPreview() {
+    GroshTheme(content = {
         ColorPaletteComponent()
-    }
+    })
 }
 
 @Preview(name = "Categories - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Categories - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
 @Composable
-private fun CategoriesPreviewComponent() {
-    GroshTheme {
+private fun CategoryPaletteComponentPreview() {
+    GroshTheme(content = {
         CategoryPaletteComponent()
-    }
+    })
 }
 
 @Preview(name = "Typography - Light", uiMode = Configuration.UI_MODE_NIGHT_NO, widthDp = 360)
 @Preview(name = "Typography - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 360)
-@Preview(
-    name = "Typography - Light, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    widthDp = 360,
-    fontScale = 1.3f
-)
-@Preview(
-    name = "Typography - Dark, font scale 1.3",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 360,
-    fontScale = 1.3f
-)
 @Composable
-private fun TypographyPreviewComponent() {
-    GroshTheme {
+private fun TypographySamplesComponentPreview() {
+    GroshTheme(content = {
         TypographySamplesComponent()
-    }
+    })
 }
 
 @Composable
@@ -94,11 +82,11 @@ private fun ColorPaletteComponent() {
         )
     }
 
-    PreviewSectionComponent(title = "Core colors") {
+    SectionComponentPreview(title = "Core colors", content = {
         samples.forEach { (name, color) ->
             ColorSampleComponent(name = name, color = color)
         }
-    }
+    })
 }
 
 @Composable
@@ -124,20 +112,22 @@ private fun CategoryPaletteComponent() {
         )
     }
 
-    PreviewSectionComponent(title = "Category colors") {
+    SectionComponentPreview(title = "Category colors", content = {
         Text(
             text = "Chart segment and category icon colors",
             color = colors.secondaryText,
             style = typography.bodyMedium
         )
+
         samples.forEach { (name, categoryColors) ->
             CategorySampleComponent(name = name, colors = categoryColors)
         }
+
         ColorSampleComponent(
             name = "remainingChartSegment",
             color = categories.remainingChartSegment
         )
-    }
+    })
 }
 
 @Composable
@@ -160,18 +150,23 @@ private fun TypographySamplesComponent() {
         )
     }
 
-    PreviewSectionComponent(title = "Manrope typography") {
+    SectionComponentPreview(title = "Manrope typography", content = {
         samples.forEach { (name, text, style) ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(text = name, color = colors.secondaryText, style = typography.labelMedium)
+
                 Text(text = text, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
+
         Text(text = "Income, expense and amount without currency", style = typography.titleMedium)
+
         Text(text = "+12 345 678,90 ₽", color = colors.income, style = typography.rowAmount)
+
         Text(text = "−12 345 678,90 ₽", color = colors.expense, style = typography.rowAmount)
+
         Text(text = "12 345 678,90", style = typography.rowAmount)
-    }
+    })
 }
 
 @Composable
@@ -191,6 +186,7 @@ private fun ColorSampleComponent(name: String, color: Color, modifier: Modifier 
                     .background(color)
                     .border(width = 1.dp, color = colors.border)
             )
+
             Text(text = name, color = colors.primaryText, style = typography.bodyMedium)
         }
     }
@@ -217,7 +213,9 @@ private fun CategorySampleComponent(
                 color = themeColors.primaryText,
                 style = typography.bodyMedium
             )
+
             Box(modifier = Modifier.size(24.dp).background(colors.chartSegment, CircleShape))
+
             Box(
                 modifier = Modifier.size(32.dp).background(colors.iconBackground, CircleShape),
                 contentAlignment = Alignment.Center
@@ -229,10 +227,10 @@ private fun CategorySampleComponent(
 }
 
 @Composable
-private fun PreviewSectionComponent(
+private fun SectionComponentPreview(
     title: String,
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val colors = GroshTheme.colors
     val typography = MaterialTheme.typography
@@ -247,6 +245,7 @@ private fun PreviewSectionComponent(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(text = title, style = typography.titleLarge)
+
             content()
         }
     }

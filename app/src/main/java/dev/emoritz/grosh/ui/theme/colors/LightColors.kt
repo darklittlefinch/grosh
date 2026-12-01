@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.ui.theme
+package dev.emoritz.grosh.ui.theme.colors
 
 import androidx.compose.ui.graphics.Color
 
@@ -80,6 +80,9 @@ internal val LightColors = GroshColors(
     accentBackground = Color(0xFFE7DFFD),
     textOnAccentBackground = Color(0xFF533088),
     accentOnInvertedBackground = Color(0xFFBC9CFE),
+    iconButtonPressedOverlay = Color(0x1F8E3EF3),
+    selectedIconButtonPressedOverlay = Color(0x1F000000),
+    disabledSelectedBackground = Color(0x338E3EF3),
     secondaryAccent = Color(0xFF635675),
     textOnSecondaryAccent = Color(0xFFFFFFFF),
     secondaryAccentBackground = Color(0xFFEAE3F2),
@@ -91,6 +94,7 @@ internal val LightColors = GroshColors(
     screenBackground = Color(0xFFF5F6FA),
     primaryText = Color(0xFF1B1D26),
     cardBackground = Color(0xFFFFFFFF),
+    dialogBackground = Color(0xFFFFFFFF),
     mutedBackground = Color(0xFFE8EBF4),
     secondaryText = Color(0xFF585B6B),
     invertedBackground = Color(0xFF262833),

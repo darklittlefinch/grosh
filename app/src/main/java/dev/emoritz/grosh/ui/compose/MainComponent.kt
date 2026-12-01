@@ -42,7 +42,7 @@ fun MainComponent(modifier: Modifier = Modifier) {
 @Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
 @Composable
 private fun MainPreviewComponent() {
-    GroshTheme {
+    GroshTheme(content = {
         MainComponent()
-    }
+    })
 }

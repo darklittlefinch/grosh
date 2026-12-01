@@ -1,10 +1,10 @@
-package dev.emoritz.grosh.ui.theme
+package dev.emoritz.grosh.ui.theme.colors
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Groups chart and legend color with opaque category icon and background colors.
+ * Color group for a chart segment, legend, and opaque category icon.
  */
 @Immutable
 data class GroshCategoryColors(

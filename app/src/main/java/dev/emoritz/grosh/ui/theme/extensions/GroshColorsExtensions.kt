@@ -1,7 +1,7 @@
 package dev.emoritz.grosh.ui.theme.extensions
 
 import androidx.compose.material3.ColorScheme
-import dev.emoritz.grosh.ui.theme.GroshColors
+import dev.emoritz.grosh.ui.theme.colors.GroshColors
 
 /**
  * Maps Grosh color roles to Material components without introducing another palette.

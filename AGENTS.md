@@ -16,7 +16,12 @@ The general working rules (naming, architecture, code style, and reviews) are de
 * Use a single Gradle module, `app`.
 * Organize code under `dev.emoritz.grosh` into the `application`, `data`, `di`, `domain`, and `ui` packages.
 * Keep activities in `ui.activities`, Compose components in `ui.compose`, and the theme in `ui.theme`.
+* Keep all `Modifier` extension functions in `ui.theme.extensions.ModifierExtension.kt`. Add new `Modifier` extensions to this file rather than creating separate files.
 * Add packages to Git when they contain source files. Do not add placeholder files solely to track empty directories.
+
+## Compose
+
+* Keep app components independent of Compose Preview. Keep preview-only parameters, state, and behavior in `@Preview` functions or their helpers. Do not check preview mode in app components, including through `LocalInspectionMode`.
 
 ## Branch workflow
 
@@ -60,6 +65,7 @@ Version 1.0.0, epic GROSH-1 with subtasks GROSH-9 through GROSH-15:
 ## Commits and Pull Requests
 
 * Write commit messages, PR titles, and PR descriptions in English only.
+* Always start commit messages with the issue key, followed by a colon and a space, then a description of what was done. Example: `GROSH-12: Add reusable UI components`.
 * Do not include AI attribution in commits or PRs: no attribution to Claude Code, Codex, or other AI tools, such as `Co-Authored-By: Claude ...`, `🤖 Generated with Claude Code`, or similar lines.
 
 ## Dependency versions
