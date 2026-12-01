@@ -49,11 +49,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -163,13 +158,7 @@ fun PinInputComponent(
             state = state,
             modifier = Modifier
                 .focusRequester(focusRequester)
-                .graphicsLayer { translationX = errorOffset.value.toPx() }
-                .semantics {
-                    if (hasError) {
-                        error(errorText)
-                        liveRegion = LiveRegionMode.Polite
-                    }
-                },
+                .graphicsLayer { translationX = errorOffset.value.toPx() },
             enabled = isEnabled,
             inputTransformation = inputTransformation,
             keyboardOptions = pinKeyboardOptions,
@@ -217,10 +206,7 @@ fun PinInputComponent(
 
         Text(
             text = displayedErrorText,
-            // The input owns the single accessible error announcement.
-            modifier = Modifier
-                .graphicsLayer { alpha = errorOpacity }
-                .clearAndSetSemantics {},
+            modifier = Modifier.graphicsLayer { alpha = errorOpacity },
             color = errorColor,
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
