@@ -13,3 +13,9 @@ The app is being built to help you:
 - Protect access to your finances with a PIN.
 
 Grosh keeps financial records on your device and supports light and dark themes.
+
+## Firebase setup
+
+Before syncing the project with Gradle, open **Project settings** in the [Firebase Console](https://console.firebase.google.com/)
+and download `google-services.json` for the Android app with package name `dev.emoritz.grosh`.
+Save the file as `app/google-services.json` in your local checkout. Git ignores this file.
