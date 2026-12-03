@@ -26,15 +26,13 @@ name `dev.emoritz.grosh`.
 
 ### Remote Config defaults
 
-The `devDebug` and `prodDebug` builds download the published client template and update
-`app/src/<environment>/assets/remote_config_default_values.xml`. Keep the updated XML in Git for
-release builds and for debug builds with downloading disabled. Each flavor currently includes an
-empty XML file until its first export.
+Debug and release builds use the XML stored at
+`app/src/<environment>/assets/remote_config_default_values.xml`. To download the published client
+template and update the XML, build `devDebug` or `prodDebug` with
+`-PforceFetchFirebaseRemoteConfig=true`. Keep the updated XML in Git. Each flavor currently includes
+an empty XML file until its first export.
 
 Place a service account JSON key from the matching Firebase project at
 `secret_keys/dev/firebasePrivateToken.json` or `secret_keys/prod/firebasePrivateToken.json`. The
 service account needs the [Firebase Remote Config Viewer role](https://cloud.google.com/iam/docs/roles-permissions/cloudconfig).
 The `secret_keys` directory is ignored by Git.
-
-To assemble using the stored XML, pass `-PforceFetchFirebaseRemoteConfig=false` to Gradle.
-Release builds always use the stored XML.
