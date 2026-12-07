@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Grosh</string>
+    <string name="navigation_home">Главная</string>
+    <string name="navigation_statistics">Статистика</string>
+    <string name="navigation_history">История</string>
+    <string name="navigation_profile">Профиль</string>
+    <string name="navigation_new_operation">Новая операция</string>
 </resources>
