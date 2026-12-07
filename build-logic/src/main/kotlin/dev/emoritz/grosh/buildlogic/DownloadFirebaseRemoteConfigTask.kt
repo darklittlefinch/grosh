@@ -22,7 +22,7 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
-internal const val REMOTE_CONFIG_DEFAULTS_FILE_NAME = "remote_config_default_values.xml"
+const val REMOTE_CONFIG_DEFAULTS_FILE_NAME = "remote_config_default_values.xml"
 
 /**
  * Download of the published Firebase client template and export of its Android defaults.
