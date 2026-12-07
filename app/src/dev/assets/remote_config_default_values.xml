@@ -1,3 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaultsMap>
+    <entry><key>currencies</key><value>[
+  { "code": "RUB", "selectable": true },
+  { "code": "USD", "selectable": true },
+  { "code": "EUR", "selectable": true },
+  { "code": "GBP", "selectable": true },
+  { "code": "CNY", "selectable": true },
+  { "code": "JPY", "selectable": true },
+  { "code": "CHF", "selectable": true },
+  { "code": "CAD", "selectable": true },
+  { "code": "AUD", "selectable": true },
+  { "code": "KZT", "selectable": true },
+  { "code": "BYN", "selectable": true },
+  { "code": "UAH", "selectable": true },
+  { "code": "AMD", "selectable": true },
+  { "code": "GEL", "selectable": true },
+  { "code": "KGS", "selectable": true },
+  { "code": "UZS", "selectable": true },
+  { "code": "AZN", "selectable": true },
+  { "code": "TJS", "selectable": true },
+  { "code": "MDL", "selectable": true },
+  { "code": "TRY", "selectable": true },
+  { "code": "AED", "selectable": true },
+  { "code": "THB", "selectable": true },
+  { "code": "INR", "selectable": true },
+  { "code": "KRW", "selectable": true },
+  { "code": "ILS", "selectable": true },
+  { "code": "VND", "selectable": true },
+  { "code": "IDR", "selectable": true },
+  { "code": "RSD", "selectable": true },
+  { "code": "PLN", "selectable": true },
+  { "code": "CZK", "selectable": true },
+  { "code": "HUF", "selectable": true },
+  { "code": "RON", "selectable": true },
+  { "code": "SEK", "selectable": true },
+  { "code": "NOK", "selectable": true },
+  { "code": "DKK", "selectable": true },
+  { "code": "SGD", "selectable": true },
+  { "code": "HKD", "selectable": true },
+  { "code": "NZD", "selectable": true },
+  { "code": "MXN", "selectable": true },
+  { "code": "BRL", "selectable": true }
+]</value></entry>
+    <entry><key>defaultCategories</key><value>{"expenses":[{"id":"groceries","nameKey":"category_groceries","subcategories":[{"id":"dairy","nameKey":"subcategory_dairy"},{"id":"meat","nameKey":"subcategory_meat"},{"id":"fish_and_seafood","nameKey":"subcategory_fish_and_seafood"},{"id":"fruit_and_vegetables","nameKey":"subcategory_fruit_and_vegetables"},{"id":"bread_and_pastries","nameKey":"subcategory_bread_and_pastries"},{"id":"pantry_staples","nameKey":"subcategory_pantry_staples"},{"id":"sweets_and_snacks","nameKey":"subcategory_sweets_and_snacks"},{"id":"drinks","nameKey":"subcategory_drinks"},{"id":"prepared_food","nameKey":"subcategory_prepared_food"}]},{"id":"restaurants","nameKey":"category_restaurants","subcategories":[{"id":"dining_out","nameKey":"subcategory_dining_out"},{"id":"coffee_shops","nameKey":"subcategory_coffee_shops"},{"id":"fast_food","nameKey":"subcategory_fast_food"},{"id":"food_delivery","nameKey":"subcategory_food_delivery"}]},{"id":"transport","nameKey":"category_transport","subcategories":[{"id":"public_transport","nameKey":"subcategory_public_transport"},{"id":"taxi","nameKey":"subcategory_taxi"},{"id":"car_sharing","nameKey":"subcategory_car_sharing"},{"id":"fuel","nameKey":"subcategory_fuel"},{"id":"parking","nameKey":"subcategory_parking"},{"id":"car_maintenance","nameKey":"subcategory_car_maintenance"}]},{"id":"housing","nameKey":"category_housing","subcategories":[{"id":"rent","nameKey":"subcategory_rent"},{"id":"mortgage","nameKey":"subcategory_mortgage"},{"id":"utilities","nameKey":"subcategory_utilities"},{"id":"home_repairs","nameKey":"subcategory_home_repairs"}]},{"id":"communications_and_subscriptions","nameKey":"category_communications_and_subscriptions","subcategories":[{"id":"mobile_service","nameKey":"subcategory_mobile_service"},{"id":"home_internet","nameKey":"subcategory_home_internet"},{"id":"streaming","nameKey":"subcategory_streaming"},{"id":"software_subscriptions","nameKey":"subcategory_software_subscriptions"}]},{"id":"home_goods","nameKey":"category_home_goods","subcategories":[{"id":"household_supplies","nameKey":"subcategory_household_supplies"},{"id":"kitchenware","nameKey":"subcategory_kitchenware"},{"id":"home_textiles","nameKey":"subcategory_home_textiles"},{"id":"furniture_and_decor","nameKey":"subcategory_furniture_and_decor"},{"id":"home_appliances","nameKey":"subcategory_home_appliances"}]},{"id":"beauty_and_health","nameKey":"category_beauty_and_health","subcategories":[{"id":"medical_services","nameKey":"subcategory_medical_services"},{"id":"dental_care","nameKey":"subcategory_dental_care"},{"id":"pharmacy","nameKey":"subcategory_pharmacy"},{"id":"cosmetics_and_personal_care","nameKey":"subcategory_cosmetics_and_personal_care"},{"id":"beauty_services","nameKey":"subcategory_beauty_services"},{"id":"fitness","nameKey":"subcategory_fitness"}]},{"id":"clothing_and_footwear","nameKey":"category_clothing_and_footwear","subcategories":[{"id":"clothing","nameKey":"subcategory_clothing"},{"id":"footwear","nameKey":"subcategory_footwear"},{"id":"accessories","nameKey":"subcategory_accessories"},{"id":"clothing_care_and_repairs","nameKey":"subcategory_clothing_care_and_repairs"}]},{"id":"entertainment","nameKey":"category_entertainment","subcategories":[{"id":"cinema_and_theatre","nameKey":"subcategory_cinema_and_theatre"},{"id":"concerts_and_events","nameKey":"subcategory_concerts_and_events"},{"id":"games","nameKey":"subcategory_games"},{"id":"hobbies","nameKey":"subcategory_hobbies"}]},{"id":"education","nameKey":"category_education","subcategories":[{"id":"courses","nameKey":"subcategory_courses"},{"id":"tutoring","nameKey":"subcategory_tutoring"},{"id":"learning_materials","nameKey":"subcategory_learning_materials"},{"id":"exams_and_certifications","nameKey":"subcategory_exams_and_certifications"}]},{"id":"travel","nameKey":"category_travel","subcategories":[{"id":"travel_tickets","nameKey":"subcategory_travel_tickets"},{"id":"travel_accommodation","nameKey":"subcategory_travel_accommodation"},{"id":"tours_and_excursions","nameKey":"subcategory_tours_and_excursions"},{"id":"visas_and_travel_insurance","nameKey":"subcategory_visas_and_travel_insurance"}]},{"id":"pets","nameKey":"category_pets","subcategories":[{"id":"pet_food","nameKey":"subcategory_pet_food"},{"id":"veterinary_care","nameKey":"subcategory_veterinary_care"},{"id":"pet_grooming","nameKey":"subcategory_pet_grooming"},{"id":"pet_supplies","nameKey":"subcategory_pet_supplies"},{"id":"pet_boarding","nameKey":"subcategory_pet_boarding"}]},{"id":"other_expense","nameKey":"category_other"}],"incomes":[{"id":"salary","nameKey":"category_salary"},{"id":"side_income","nameKey":"category_side_income"},{"id":"interest_and_cashback","nameKey":"category_interest_and_cashback"},{"id":"refunds","nameKey":"category_refunds"},{"id":"gifts","nameKey":"category_gifts"},{"id":"item_sales","nameKey":"category_item_sales"},{"id":"other_income","nameKey":"category_other"}]}</value></entry>
+    <entry><key>diagram</key><value>{"maxCategoriesBeforeOther":5}</value></entry>
+    <entry><key>push</key><value>{"pushRemindersEnabled":true}</value></entry>
 </defaultsMap>
