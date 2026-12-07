@@ -1,9 +1,14 @@
 *.iml
 .gradle
 /local.properties
+/app/google-services.json
+/app/src/dev/google-services.json
+/app/src/prod/google-services.json
+/secret_keys/
 /.idea/
 .DS_Store
 /build
+/build-logic/build/
 /captures
 .externalNativeBuild
 .cxx

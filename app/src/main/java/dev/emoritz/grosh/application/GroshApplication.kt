@@ -4,6 +4,7 @@ import android.app.Application
 import dev.emoritz.grosh.di.apiServiceModule
 import dev.emoritz.grosh.di.modelsModule
 import dev.emoritz.grosh.di.repositoriesModule
+import dev.emoritz.grosh.di.servicesModule
 import dev.emoritz.grosh.di.viewModelsModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -21,7 +22,13 @@ class GroshApplication : Application() {
     private fun initializeKoin() {
         startKoin {
             androidContext(this@GroshApplication)
-            modules(repositoriesModule, modelsModule, viewModelsModule, apiServiceModule)
+            modules(
+                repositoriesModule,
+                modelsModule,
+                viewModelsModule,
+                apiServiceModule,
+                servicesModule
+            )
         }
     }
 }
