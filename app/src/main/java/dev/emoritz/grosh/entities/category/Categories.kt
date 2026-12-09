@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.entities
+package dev.emoritz.grosh.entities.category
 
 /**
  * Starter categories for expenses and income.

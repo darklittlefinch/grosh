@@ -4,10 +4,10 @@ import dev.emoritz.grosh.data.config.FirebaseRemoteConfigService
 import dev.emoritz.grosh.data.config.RemoteConfigKeys
 import dev.emoritz.grosh.data.config.RemoteConfigParser
 import dev.emoritz.grosh.domain.repositories.RemoteConfigRepository
-import dev.emoritz.grosh.entities.Categories
-import dev.emoritz.grosh.entities.Currency
-import dev.emoritz.grosh.entities.DiagramSettings
-import dev.emoritz.grosh.entities.PushSettings
+import dev.emoritz.grosh.entities.category.Categories
+import dev.emoritz.grosh.entities.currency.Currency
+import dev.emoritz.grosh.entities.settings.DiagramSettings
+import dev.emoritz.grosh.entities.settings.PushSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

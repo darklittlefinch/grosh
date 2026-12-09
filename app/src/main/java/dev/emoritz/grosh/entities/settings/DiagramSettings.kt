@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.entities
+package dev.emoritz.grosh.entities.settings
 
 /**
  * Settings for the category diagram.

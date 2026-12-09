@@ -6,12 +6,12 @@ import dev.emoritz.grosh.data.config.dto.CurrencyDto
 import dev.emoritz.grosh.data.config.dto.DiagramSettingsDto
 import dev.emoritz.grosh.data.config.dto.PushSettingsDto
 import dev.emoritz.grosh.data.config.dto.SubcategoryDto
-import dev.emoritz.grosh.entities.Categories
-import dev.emoritz.grosh.entities.Category
-import dev.emoritz.grosh.entities.Currency
-import dev.emoritz.grosh.entities.DiagramSettings
-import dev.emoritz.grosh.entities.PushSettings
-import dev.emoritz.grosh.entities.Subcategory
+import dev.emoritz.grosh.entities.category.Categories
+import dev.emoritz.grosh.entities.category.Category
+import dev.emoritz.grosh.entities.category.Subcategory
+import dev.emoritz.grosh.entities.currency.Currency
+import dev.emoritz.grosh.entities.settings.DiagramSettings
+import dev.emoritz.grosh.entities.settings.PushSettings
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 

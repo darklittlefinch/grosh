@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.entities
+package dev.emoritz.grosh.entities.settings
 
 /**
  * Application settings for push reminder availability.
