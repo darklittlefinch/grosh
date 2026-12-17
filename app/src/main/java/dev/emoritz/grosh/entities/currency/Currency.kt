@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.entities
+package dev.emoritz.grosh.entities.currency
 
 /**
  * Currency code and its availability for selection in the app.

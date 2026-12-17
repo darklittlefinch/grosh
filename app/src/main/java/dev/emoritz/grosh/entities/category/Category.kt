@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.entities
+package dev.emoritz.grosh.entities.category
 
 /**
  * Starter category with a stable identifier, a string resource key, and optional subcategories.
