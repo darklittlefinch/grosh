@@ -14,7 +14,9 @@ The general working rules (naming, architecture, code style, and reviews) are de
 ## Project structure
 
 * Use a single Gradle module, `app`.
-* Organize code under `dev.emoritz.grosh` into the `application`, `data`, `di`, `domain`, and `ui` packages.
+* Organize code under `dev.emoritz.grosh` into the `application`, `data`, `di`, `domain`, `entities`, and `ui` packages.
+* Keep Room entities in `data.local.entities` and annotated API, Firebase, and remote serialization entities in `data.remote.entities`. Keep entities and value types without storage, API, or serialization annotations in the top-level `entities` package, including types used as fields in Room entities or DTOs.
+* Provide a corresponding shared type in `entities` for each Room or remote entity so Model can map source data for use by the application and UI.
 * Keep activities in `ui.activities`, Compose components in `ui.compose`, and the theme in `ui.theme`.
 * Keep all `Modifier` extension functions in `ui.theme.extensions.ModifierExtension.kt`. Add new `Modifier` extensions to this file rather than creating separate files.
 * Add packages to Git when they contain source files. Do not add placeholder files solely to track empty directories.

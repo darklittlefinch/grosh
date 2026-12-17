@@ -1,11 +1,11 @@
 package dev.emoritz.grosh.data.config
 
-import dev.emoritz.grosh.data.config.dto.CategoriesDto
-import dev.emoritz.grosh.data.config.dto.CategoryDto
-import dev.emoritz.grosh.data.config.dto.CurrencyDto
-import dev.emoritz.grosh.data.config.dto.DiagramSettingsDto
-import dev.emoritz.grosh.data.config.dto.PushSettingsDto
-import dev.emoritz.grosh.data.config.dto.SubcategoryDto
+import dev.emoritz.grosh.data.remote.entities.category.CategoriesDto
+import dev.emoritz.grosh.data.remote.entities.category.CategoryDto
+import dev.emoritz.grosh.data.remote.entities.category.SubcategoryDto
+import dev.emoritz.grosh.data.remote.entities.currency.CurrencyDto
+import dev.emoritz.grosh.data.remote.entities.settings.DiagramSettingsDto
+import dev.emoritz.grosh.data.remote.entities.settings.PushSettingsDto
 import dev.emoritz.grosh.entities.category.Categories
 import dev.emoritz.grosh.entities.category.Category
 import dev.emoritz.grosh.entities.category.Subcategory

@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.entities.account
+package dev.emoritz.grosh.data.local.entities.account
 
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey

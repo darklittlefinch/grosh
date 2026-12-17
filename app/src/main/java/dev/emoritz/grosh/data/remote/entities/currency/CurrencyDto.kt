@@ -1,4 +1,4 @@
-package dev.emoritz.grosh.data.config.dto
+package dev.emoritz.grosh.data.remote.entities.currency
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
