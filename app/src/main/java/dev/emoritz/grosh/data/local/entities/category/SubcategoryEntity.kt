@@ -26,7 +26,6 @@ data class SubcategoryEntity(
     val categoryId: String,
     val id: String,
     val nameKey: String,
-
     val updatedAt: Long,
     val isDeleted: Boolean = false,
 )

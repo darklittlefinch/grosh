@@ -15,7 +15,6 @@ data class CategoryEntity(
     @PrimaryKey val id: String,
     val type: CategoryType,
     val nameKey: String,
-
     val updatedAt: Long,
     val isDeleted: Boolean = false,
 )

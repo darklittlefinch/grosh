@@ -20,4 +20,7 @@ val databaseModule = module {
     single { get<GroshDatabase>().accountDao() }
     single { get<GroshDatabase>().accountCurrencyPeriodDao() }
     single { get<GroshDatabase>().operationDao() }
+
+    single { get<GroshDatabase>().categoryDao() }
+    single { get<GroshDatabase>().subcategoryDao() }
 }
